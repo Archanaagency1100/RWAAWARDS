@@ -441,9 +441,13 @@ textarea.form-control { min-height: auto; }
   .navbar-nav { align-items: flex-start !important; }
   .hero-content { padding-top: 76px; }
   .hero-section { min-height: 740px; }
-  .process-grid { grid-template-columns: repeat(4, 1fr); }
+  .process-grid { display: flex; gap: 14px; margin-right: 0; padding: 30px clamp(20px, 4vw, 70px) 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .process-grid::-webkit-scrollbar { display: none; }
   .process-grid::before { display: none; }
-  .classification-grid { grid-template-columns: repeat(3, 1fr); }
+  .process-step { flex: 0 0 min(300px, 38vw); scroll-snap-align: start; }
+  .classification-grid { display: flex; grid-template-columns: none; gap: 14px; margin-right: calc(clamp(20px, 4vw, 70px) * -1); padding: 4px clamp(20px, 4vw, 70px) 24px 1px; border: 0; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .classification-grid::-webkit-scrollbar { display: none; }
+  .classification-card, .classification-cta { flex: 0 0 min(330px, 38vw); scroll-snap-align: start; }
   .score-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -459,7 +463,6 @@ textarea.form-control { min-height: auto; }
   .impact-grid { grid-template-columns: repeat(2, 1fr); }
   .impact-item { border-bottom: 1px solid var(--line); padding-left: 25px !important; }
   .impact-item:nth-child(2) { border-right: 0; }
-  .classification-grid { grid-template-columns: repeat(2, 1fr); }
   .sticky-copy { position: static; }
   .story-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 440px 330px 330px 330px; }
   .story-large { grid-row: 1; grid-column: 1 / 3; }
@@ -476,6 +479,14 @@ textarea.form-control { min-height: auto; }
   .announcement-bar { font-size: 9px; text-align: center; }
   .announcement-link { display: none; }
   .container-wide { padding-left: 20px; padding-right: 20px; }
+  .criteria-section { display: block; padding: 56px 0; }
+  .criteria-section .row { row-gap: 28px !important; }
+  .criteria-section .col-lg-8 { display: none; }
+  .criteria-section .sticky-copy { text-align: center; }
+  .criteria-section .sticky-copy .body-copy { display: none; }
+  .criteria-section .section-kicker { justify-content: center; }
+  .criteria-section .section-kicker::before { display: none; }
+  .criteria-section .section-title { max-width: 330px; margin: 0 auto; font-size: 32px; }
   .hero-section { min-height: 850px; }
   .hero-image { background-position: 70% center; opacity: .72; }
   .hero-shade { background: linear-gradient(90deg, rgba(8,27,23,.98), rgba(8,27,23,.68)), linear-gradient(0deg, rgba(8,27,23,.8), transparent); }
@@ -496,16 +507,17 @@ textarea.form-control { min-height: auto; }
   .editorial-image img { height: 430px; }
   .image-stamp { width: 88px; height: 88px; right: -2px; }
   .delhi-map { min-height: 500px; }
-  .classification-grid { grid-template-columns: 1fr; }
-  .classification-card, .classification-cta { min-height: 285px; }
+  .classification-card, .classification-cta { flex-basis: min(330px, 78vw); min-height: 285px; }
   .category-label { flex-direction: column; gap: 5px; }
   .award-card { width: 260px; }
-  .criteria-panel .tab-content { padding: 24px; }
+  .criteria-panel .tab-content { min-height: 0; padding: 18px 16px; }
   .criteria-tabs { overflow-x: auto; flex-wrap: nowrap; }
   .criteria-tabs .nav-link { white-space: nowrap; }
-  .check-grid, .evidence-grid { grid-template-columns: 1fr; }
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
-  .process-step { min-height: 215px; }
+  .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .check-grid p { padding: 10px 0; font-size: 11px; line-height: 1.45; }
+  .check-grid i { margin-right: 5px; font-size: 13px; }
+  .evidence-grid { grid-template-columns: 1fr; }
+  .process-step { flex-basis: min(300px, 78vw); min-height: 215px; }
   .process-step > span { width: 48px; height: 48px; }
   .process-step > i { width: 44px; height: 44px; margin: 18px auto 15px; font-size: 19px; }
   .story-grid { display: flex; flex-direction: column; }
